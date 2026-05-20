@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor Raiz Premium</title>
+
+    <link rel="stylesheet" href="pagina principal style.css">
+
+    <!-- FIREBASE -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="logo">
+            Sabor Raiz
+        </div>
+
+        <div class="nav-menu">
+
+            <div class="nav-item active"
+                onclick="showPage('cardapio', this)">
+                Cardápio
+            </div>
+
+            <div class="nav-item"
+                onclick="showPage('carrinho', this)">
+                Carrinho (<span id="cart-count">0</span>)
+            </div>
+
+            <div class="nav-item"
+                onclick="showPage('pedidos', this)">
+                Pedidos
+            </div>
+
+            <div class="nav-item"
+                onclick="showPage('perfil', this)">
+                Perfil
+            </div>
+
+            <div class="nav-item"
+                onclick="showPage('config', this)">
+                Configurações
+            </div>
+
+            <a class="nav-item admin-link"
+                href="admin.html">
+                Painel Administrativo
+            </a>
+
+            <div class="nav-item logout-btn"
+                onclick="sairFirebase()"
+                id="btnSairSidebar"
+                style="display:none;">
+                Sair da Conta
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- CARDÁPIO -->
+        <section id="<🍔>cardapio" class="page active">
+
+            <div class="header">
+
+                <h1>O que vamos pedir hoje?</h1>
+
+                <div class="search">
+                    <input
+                        type="text"
+                        placeholder="Buscar..."
+                        id="searchInput"
+                        onkeyup="searchProducts()"
+                    >
+                </div>
+
+            </div>
+
+            <div class="categories" id="categories">
+
+                <button class="category-btn active">
+                    Carregando Categorias...
+                </button>
+
+            </div>
+
+            <div class="grid" id="productGrid">
+
+                <p style="color:#777;">
+                    Conectando ao Firebase...
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CARRINHO -->
+        <section id="carrinho" class="page">
+
+            <h1>Seu Carrinho</h1><br>
+
+            <div class="panel">
+
+                <div id="cartItems">
+
+                    <p style="color:#777;text-align:center;">
+                        Carrinho vazio
+                    </p>
+
+                </div>
+
+                <div class="total" id="cartTotal">
+                    Total: R$ 0,00
+                </div>
+
+                <br>
+
+                <div class="form-group">
+
+                    <label>Forma de pagamento</label>
+
+                    <select id="payment">
+                        <option value="pix">PIX</option>
+                        <option value="credito">Cartão de Crédito</option>
+                        <option value="dinheiro">Dinheiro</option>
+                    </select>
+
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="finishOrder()"
+                >
+                    Finalizar Pedido
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- PEDIDOS -->
+        <section id="pedidos" class="page">
+
+            <h1>Meus Pedidos</h1><br>
+
+            <div id="orders">
+
+                <p style="color:#777;">
+                    Nenhum pedido realizado.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- PERFIL -->
+        <section id="perfil" class="page">
+
+            <h1>Meu Perfil</h1><br>
+
+            <!-- LOGIN -->
+            <div class="panel" id="telaLogin">
+
+                <h2 style="margin-bottom:15px;">
+                    Entrar na Conta
+                </h2>
+
+                <div class="form-group">
+                    <input
+                        type="email"
+                        id="emailFirebase"
+                        placeholder="Seu E-mail"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <input
+                        type="password"
+                        id="senhaFirebase"
+                        placeholder="Sua Senha"
+                    >
+                </div>
+
+                <button
+                    class="btn btn-green"
+                    onclick="entrarFirebase()"
+                >
+                    Fazer Login ou Registrar
+                </button>
+
+                <p class="login-text">
+                    Se a conta não existir,
+                    criaremos automaticamente.
+                </p>
+
+                <button
+                    class="btn btn-primary"
+                    style="margin-top:10px;"
+                    onclick="window.location.href='pagina login.html'"
+                >
+                    Criar Nova Conta
+                </button>
+
+            </div>
+
+            <!-- PERFIL LOGADO -->
+            <div id="telaPerfilLogado"
+                style="display:none;">
+
+                <div class="profile">
+
+                    <div class="avatar">
+                        👨🏽
+                    </div>
+
+                    <div>
+
+                        <h2>Usuário Cliente</h2>
+
+                        <p id="emailLogado">
+                            carregando@email.com
+                        </p>
+
+                        <p class="status-logado">
+                            Conta Conectada
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <br>
+
+                <button
+                    class="btn btn-danger"
+                    style="max-width:700px;"
+                    onclick="sairFirebase()"
+                >
+                    Sair da Conta
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- CONFIG -->
+        <section id="config" class="page">
+
+            <h1>Configurações</h1><br>
+
+            <div class="panel">
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" checked>
+                        Notificações
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" checked>
+                        Promoções
+                    </label>
+                </div>
+
+                <button class="btn btn-primary">
+                    Salvar Configurações
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="pagina principal script.js"></script>
+
+</body>
+</html>
