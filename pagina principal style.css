@@ -1,0 +1,423 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f4f6f8;
+    display:flex;
+    min-height:100vh;
+    color:#333;
+    overflow:hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:280px;
+    background:#fff;
+    padding:30px 20px;
+    display:flex;
+    flex-direction:column;
+    box-shadow:4px 0 15px rgba(0,0,0,.05);
+    overflow-y:auto;
+}
+
+.logo{
+    font-family:'Lobster',cursive;
+    font-size:36px;
+    color:#E84A27;
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.nav-menu{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    flex:1;
+}
+
+.nav-item{
+    padding:15px 20px;
+    border-radius:14px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    color:#333;
+}
+
+.nav-item:hover{
+    background:#fafafa;
+    transform:translateX(5px);
+    color:#E84A27;
+}
+
+.nav-item.active{
+    background:#FBDCD5;
+    color:#E84A27;
+}
+
+.admin-link{
+    color:#6c757d;
+}
+
+.logout-btn{
+    margin-top:auto;
+    color:#d9534f;
+    font-weight:bold;
+}
+
+/* MAIN */
+
+.main{
+    flex:1;
+    padding:40px;
+    overflow-y:auto;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+    animation:fade .4s ease;
+}
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* HEADER */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.search{
+    background:#fff;
+    padding:14px 20px;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    width:320px;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+}
+
+.search input{
+    border:none;
+    outline:none;
+    width:100%;
+    margin-left:10px;
+    font-family:'Poppins',sans-serif;
+}
+
+/* CATEGORIAS */
+
+.categories{
+    display:flex;
+    gap:15px;
+    overflow:auto;
+    padding-bottom:10px;
+    margin-bottom:35px;
+}
+
+.category-btn{
+    padding:10px 22px;
+    border-radius:30px;
+    border:none;
+    background:#fff;
+    cursor:pointer;
+    font-weight:500;
+    transition:.3s;
+    border:1px solid #ddd;
+    white-space:nowrap;
+}
+
+.category-btn:hover{
+    border-color:#E84A27;
+    color:#E84A27;
+}
+
+.category-btn.active{
+    background:#E84A27;
+    color:#fff;
+    border-color:#E84A27;
+}
+
+/* GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+    transition:.3s;
+    display:flex;
+    flex-direction:column;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card-info{
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+}
+
+.card-title{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.card-desc{
+    font-size:13px;
+    color:#777;
+    line-height:1.5;
+    margin-bottom:20px;
+    flex:1;
+}
+
+.card-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.price{
+    font-size:24px;
+    font-weight:700;
+    color:#E84A27;
+}
+
+.btn-add{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    background:#5DB053;
+    color:#fff;
+    font-size:24px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-add:hover{
+    transform:scale(1.08);
+    background:#499140;
+}
+
+/* CARRINHO */
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 0;
+    border-bottom:1px solid #eee;
+    align-items:center;
+}
+
+.remove-btn{
+    color:#d9534f;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:600;
+}
+
+.total{
+    font-size:26px;
+    font-weight:700;
+    margin-top:20px;
+    text-align:right;
+    color:#E84A27;
+}
+
+/* BOTÕES */
+
+.btn{
+    padding:15px 20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    font-family:'Poppins',sans-serif;
+    transition:.3s;
+    width:100%;
+}
+
+.btn-primary{
+    background:#E84A27;
+    color:#fff;
+}
+
+.btn-primary:hover{
+    background:#d63f1f;
+}
+
+.btn-green{
+    background:#5DB053;
+    color:#fff;
+}
+
+.btn-danger{
+    background:#d9534f;
+    color:#fff;
+}
+
+/* PANEL */
+
+.panel{
+    background:#fff;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+    max-width:700px;
+}
+
+/* FORM */
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-family:'Poppins',sans-serif;
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    border-color:#E84A27;
+}
+
+/* PERFIL */
+
+.profile{
+    display:flex;
+    gap:30px;
+    align-items:center;
+    background:#fff;
+    padding:30px;
+    border-radius:20px;
+    max-width:700px;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+}
+
+.avatar{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    background:#FBDCD5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+}
+
+.login-text{
+    margin-top:15px;
+    font-size:14px;
+    color:#666;
+    text-align:center;
+}
+
+.status-logado{
+    color:#5DB053;
+    font-weight:bold;
+    margin-top:5px;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#5DB053;
+    color:#fff;
+    padding:16px 25px;
+    border-radius:12px;
+    z-index:9999;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    animation:fade .3s ease;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    body{
+        flex-direction:column;
+        overflow:auto;
+    }
+
+    .sidebar{
+        width:100%;
+    }
+
+    .main{
+        padding:25px;
+    }
+
+    .profile{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .search{
+        width:100%;
+    }
+
+}

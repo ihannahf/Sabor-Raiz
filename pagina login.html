@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lanche Sabor Raiz</title>
+
+<link rel="stylesheet" href="login style.css">
+</head>
+
+<body>
+
+<div class="card">
+    <div class="left">
+        <div class="logo">🍔</div>
+        <h1>Lanche<br>Sabor Raiz</h1>
+        <p>O sabor autêntico que você merece.</p>
+    </div>
+
+    <div class="right">
+        <h2>Seja bem-vindo 👋</h2>
+
+        <!-- CAIXA DE MENSAGEM LOGIN -->
+        <div id="msgLogin" class="msg-box"></div>
+
+        <form onsubmit="login(event)">
+            <div class="group">
+                <label>E-mail</label>
+                <input id="loginEmail" type="email" placeholder="nome@exemplo.com" required>
+            </div>
+
+            <div class="group">
+                <label>Senha</label>
+                <input id="loginSenha" type="password" placeholder="Sua senha" required>
+            </div>
+
+            <div class="top-link">
+                <a href="#" onclick="abrir('senhaModal')">Esqueci minha senha</a>
+            </div>
+
+            <button type="submit">Entrar no sistema</button>
+        </form>
+
+        <div class="bottom">
+            <a href="#" onclick="abrir('cadastroModal')">
+                Não tem conta? <b>Cadastre-se</b>
+            </a>
+
+            <a href="#" onclick="abrir('visitanteModal')">
+                Acessar como visitante
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CADASTRO -->
+<div class="modal" id="cadastroModal">
+    <div class="modal-box">
+        <span class="close" onclick="fechar('cadastroModal')">✖</span>
+
+        <h2>Criar Conta 🍔</h2>
+
+        <div id="msgCadastro" class="msg-box"></div>
+
+        <form onsubmit="cadastrar(event)">
+            <div class="group">
+                <label>Nome</label>
+                <input id="cadastroNome" type="text" required>
+            </div>
+
+            <div class="group">
+                <label>E-mail</label>
+                <input id="cadastroEmail" type="email" required>
+            </div>
+
+            <div class="group">
+                <label>Senha</label>
+                <input id="cadastroSenha" type="password" required>
+            </div>
+
+            <button type="submit">Criar Conta</button>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL SENHA -->
+<div class="modal" id="senhaModal">
+    <div class="modal-box">
+        <span class="close" onclick="fechar('senhaModal')">✖</span>
+
+        <h2>Recuperar Senha 🔒</h2>
+
+        <div id="msgSenha" class="msg-box"></div>
+
+        <form onsubmit="recuperar(event)">
+            <div class="group">
+                <label>E-mail</label>
+                <input id="recuperarEmail" type="email" required>
+            </div>
+
+            <button type="submit">Enviar recuperação</button>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL VISITANTE -->
+<div class="modal" id="visitanteModal">
+    <div class="modal-box visitante">
+        <span class="close" onclick="fechar('visitanteModal')">✖</span>
+
+        <h2>Modo Visitante 👀</h2>
+
+        <div id="msgVisitante" class="msg-box"></div>
+
+        <p>
+            Você entrou como visitante.<br>
+            Algumas funções ficam limitadas.
+        </p>
+
+        <button onclick="visitante()">Continuar</button>
+    </div>
+</div>
+
+<script type="module" src="login script.js"></script>
+
+</body>
+</html>

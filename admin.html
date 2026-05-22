@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Painel Admin - Sabor Raiz</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+
+    <div class="header">
+        <div class="title">Painel Administrativo</div>
+
+        <button 
+            class="btn btn-secondary voltar-btn"
+            onclick="window.location.href='pagina principal.html'" >
+            Voltar ao App
+        </button>
+    </div>
+
+    <div class="grid">
+
+        <!-- PIX -->
+        <div class="card">
+
+            <h2>Configurar PIX</h2><br>
+
+            <div class="form-group">
+                <label for="pixKey">Chave PIX</label>
+
+                <input 
+                    type="text"
+                    id="pixKey"
+                    placeholder="Digite sua chave PIX"
+                >
+            </div>
+
+            <button 
+                class="btn btn-green"
+                onclick="savePix()"
+            >
+                Salvar Chave PIX
+            </button>
+
+        </div>
+
+        <!-- PRODUTOS -->
+        <div class="card">
+
+            <h2>Cadastrar Produto</h2><br>
+
+            <div class="form-group">
+                <label for="name">Nome do Produto</label>
+
+                <input 
+                    type="text"
+                    id="name"
+                    placeholder="Ex.: Hambúrguer artesanal"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="category">Categoria</label>
+
+                <select id="category"></select>
+            </div>
+
+            <div class="form-group">
+                <label for="price">Preço</label>
+
+                <input
+                    type="number"
+                    id="price"
+                    step="0.01"
+                    min="0"
+                    placeholder="Ex.: 29.90"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="image">Imagem</label>
+
+                <input 
+                    type="file"
+                    accept="image/*"
+                    id="image"
+                >
+
+                <img 
+                    id="previewImage"
+                    class="preview"
+                    alt="Pré-visualização"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="desc">Descrição</label>
+
+                <textarea
+                    id="desc"
+                    rows="4"
+                    placeholder="Descreva o produto"
+                ></textarea>
+            </div>
+
+            <div class="actions">
+
+                <button
+                    class="btn btn-primary"
+                    onclick="addOrUpdateProduct()"
+                >
+                    Salvar Produto
+                </button>
+
+                <button
+                    class="btn btn-secondary"
+                    onclick="clearForm()"
+                >
+                    Limpar
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- CATEGORIAS -->
+        <div class="card">
+
+            <h2>Categorias</h2><br>
+
+            <div class="form-group">
+
+                <label for="newCategory">
+                    Nova Categoria
+                </label>
+
+                <input
+                    type="text"
+                    id="newCategory"
+                    placeholder="Ex.: Sobremesa"
+                >
+            </div>
+
+            <button
+                class="btn btn-green"
+                onclick="addCategory()"
+            >
+                Criar Categoria
+            </button>
+
+            <div
+                class="category-list"
+                id="categoryList"
+            ></div>
+
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <!-- LISTA -->
+    <div class="card">
+
+        <h2>Produtos Cadastrados na Nuvem</h2><br>
+
+        <div id="productList">
+            Carregando produtos...
+        </div>
+
+    </div>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>
